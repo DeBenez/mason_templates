@@ -5,7 +5,9 @@
   "schedule": ["before 6am on monday"],
   "ignorePaths": ["example/**"],
   "automerge": false,
-  "dependencyDashboard": true,
+  "dependencyDashboard": {
+    "enabled": true
+  },
   "packageRules": [
     {
       "matchUpdateTypes": ["patch", "minor"],
