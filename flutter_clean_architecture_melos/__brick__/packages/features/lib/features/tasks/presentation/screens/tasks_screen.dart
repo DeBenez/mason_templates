@@ -12,9 +12,8 @@ class TasksScreen extends StatelessWidget {
       appBar: AppBar(title: const Text('Starter tasks')),
       body: BlocBuilder<TasksCubit, TasksState>(
         builder: (context, state) => switch (state) {
-          TasksInitial() || TasksLoading() => const Center(
-            child: CircularProgressIndicator(),
-          ),
+          TasksInitial() ||
+          TasksLoading() => const Center(child: CircularProgressIndicator()),
           TasksLoaded(:final tasks) => ListView(
             children: [
               for (final task in tasks)

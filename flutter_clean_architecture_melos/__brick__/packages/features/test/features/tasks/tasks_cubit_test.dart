@@ -13,9 +13,7 @@ void main() {
 
   blocTest<TasksCubit, TasksState>(
     'emits loading and loaded states when loading succeeds',
-    build: () => TasksCubit(
-      GetTasks(_FakeTaskRepository(const Right(tasks))),
-    ),
+    build: () => TasksCubit(GetTasks(_FakeTaskRepository(const Right(tasks)))),
     act: (cubit) => cubit.loadTasks(),
     expect: () => [const TasksLoading(), const TasksLoaded(tasks)],
   );
@@ -23,9 +21,7 @@ void main() {
   blocTest<TasksCubit, TasksState>(
     'emits loading and error states when loading fails',
     build: () => TasksCubit(
-      GetTasks(
-        _FakeTaskRepository(const Left(AppFailure('Unavailable.'))),
-      ),
+      GetTasks(_FakeTaskRepository(const Left(AppFailure('Unavailable.')))),
     ),
     act: (cubit) => cubit.loadTasks(),
     expect: () => [const TasksLoading(), const TasksError('Unavailable.')],

@@ -16,10 +16,6 @@ void configureDependencies() {
     ..registerLazySingleton<TaskRepository>(
       () => TaskRepositoryImpl(locator<TaskLocalDataSource>()),
     )
-    ..registerLazySingleton<GetTasks>(
-      () => GetTasks(locator<TaskRepository>()),
-    )
-    ..registerFactory<TasksCubit>(
-      () => TasksCubit(locator<GetTasks>()),
-    );
+    ..registerLazySingleton<GetTasks>(() => GetTasks(locator<TaskRepository>()))
+    ..registerFactory<TasksCubit>(() => TasksCubit(locator<GetTasks>()));
 }
