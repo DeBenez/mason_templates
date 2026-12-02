@@ -21,8 +21,8 @@ melos:
       description: Analyze every workspace package and app.
       run: dart run melos exec -c 1 --fail-fast -- "flutter analyze ."
     test:
-      description: Run tests in every workspace package and app.
-      run: dart run melos exec -c 1 --fail-fast -- "flutter test"
+      description: Run tests in workspace packages and apps that include them.
+      run: dart run melos exec -c 1 --fail-fast --scope=features -- "flutter test" && dart run melos exec -c 1 --fail-fast --scope={{project_name}} -- "flutter test"
     check:
       description: Run analysis and tests across the workspace.
       run: dart run melos run analyze && dart run melos run test
