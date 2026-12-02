@@ -1,34 +1,62 @@
-# Mason Templates
+# Flutter Clean Architecture Mason Bricks
 
-This repository contains ready to use templates using the [Mason CLI](https://github.com/felangel/mason).
+This repository provides two Flutter application starters with the same feature architecture and developer guidance:
 
-First to get started with Mason CLI, follow the instructions in the [Mason Documentation](https://github.com/felangel/mason/blob/main/README.md#installation).
+| Brick | Generated layout |
+| --- | --- |
+| `flutter_clean_architecture` | A single Flutter app with feature-first Clean Architecture. |
+| `flutter_clean_architecture_melos` | A Melos workspace with separate app, bootstrap, core, and feature packages. |
 
-After installing Mason CLI, run the following command to get all bricks:
+Both starters include Cubit, GetIt, `fpdart` `Either` results, Dio, GoRouter, a fixed lint profile, agent instructions, and a small in-memory tasks feature. The sample starts without a backend. A Dio client reads its base URL from `API_BASE_URL` when you add API-backed features.
+
+## Requirements
+
+- Flutter stable with Dart 3.10 or newer.
+- Mason CLI 0.1.3 or newer.
+
+## Generate a standalone app
 
 ```sh
 mason get
+mason make flutter_clean_architecture \
+  --project_name my_app \
+  --project_description "A Flutter application" \
+  --organization com.example \
+  --output-dir ./my_app
+cd my_app
+flutter create --no-pub --platforms android,ios,web --org com.example --project-name my_app .
+flutter pub get
+flutter run
 ```
 
-After that you can run the following command to view all available templates:
+## Generate a Melos workspace
 
 ```sh
-mason list
+mason get
+mason make flutter_clean_architecture_melos \
+  --project_name my_app \
+  --project_description "A Flutter application" \
+  --organization com.example \
+  --output-dir ./my_app
+cd my_app
+flutter create --no-pub --platforms android,ios,web --org com.example --project-name my_app apps/my_app
+flutter pub get
+dart run melos bootstrap
+dart run melos run check
 ```
 
-To use a template, run the following command:
+Use a lowercase Dart package name with underscores for `project_name` and a reverse-DNS identifier for `organization`. Set the API base URL when running an API-backed project with `--dart-define=API_BASE_URL=https://api.example.com`.
 
-```sh
-mason make template_name --output-dir /path/to/output
-```
+## Architecture and agent guidance
 
-Replace `template_name` with the name of the template you want to use.
+Features keep domain entities, repository contracts, and use cases separate from data implementations and Cubit presentation. Expected failures use `Either<AppFailure, T>`. GetIt registrations live in the composition layer; feature code receives dependencies through constructors.
 
-Replace `/path/to/output` with the path where you want the template to be generated.
+Generated projects include `AGENTS.md`, `.github/copilot-instructions.md`, and focused skills under `skills/` for architecture, Cubit, GetIt, error handling, API work, routing, tests, and Conventional Commits.
 
-## Available Templates
+## Migration from the previous bricks
 
-| Template Name | Description |
-| --- | --- |
-| [flutter_initial_setup](flutter_initial_setup) | A brick to implement in a new Flutter project a basic setup with most used plugins already configured.|
-| [flutter_lints_rules](flutter_lints_rules) | A brick to implement a customized set of flutter lints rules instead of the default ones.|
+The old `initial_setup` and `lints_rules` brick names have been removed. Use `flutter_clean_architecture` for a standalone app or `flutter_clean_architecture_melos` for a workspace. The previous configurable lint toggles are replaced by a shared standard lint profile; edit the generated `analysis_options.yaml` when a project needs a local exception.
+
+## Repository checks and dependency updates
+
+Pull requests run both bricks through generation, dependency resolution, formatting, analysis, and tests. Enable the Renovate GitHub App on this repository to receive weekly dependency and GitHub Actions update PRs. Major updates arrive separately; updates are not merged automatically.

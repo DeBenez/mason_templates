@@ -1,0 +1,25 @@
+name: app_bootstrap
+description: Application dependency composition and route configuration.
+publish_to: none
+resolution: workspace
+version: 1.0.0
+
+environment:
+  sdk: '>=3.10.0 <4.0.0'
+
+dependencies:
+  core:
+    path: ../core
+  dio: ^5.9.2
+  features:
+    path: ../features
+  flutter:
+    sdk: flutter
+  flutter_bloc: ^9.1.1
+  get_it: ^9.2.1
+  go_router: ^17.1.0
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "timezone": "Europe/Rome",
+  "schedule": ["before 6am on monday"],
+  "ignorePaths": ["example/**"],
+  "automerge": false,
+  "dependencyDashboard": true,
+  "packageRules": [
+    {
+      "matchUpdateTypes": ["patch", "minor"],
+      "groupName": "non-major dependencies"
+    },
+    {
+      "matchUpdateTypes": ["major"],
+      "labels": ["dependencies", "major"]
+    }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["**/__brick__/pubspec.yaml"],
+      "matchStrings": [
+        "(?<depName>[A-Za-z0-9_]+):\\s+\\^(?<currentValue>[0-9]+\\.[0-9]+\\.[0-9]+)"
+      ],
+      "datasourceTemplate": "pub"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["**/.github/workflows/ci.yml"],
+      "matchStrings": [
+        "MASON_CLI_VERSION:\\s*'(?<currentValue>[0-9]+\\.[0-9]+\\.[0-9]+)'"
+      ],
+      "depNameTemplate": "mason_cli",
+      "datasourceTemplate": "pub"
+    }
+  ]
+}

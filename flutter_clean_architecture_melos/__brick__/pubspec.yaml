@@ -1,0 +1,27 @@
+name: {{project_name}}_workspace
+publish_to: none
+
+environment:
+  sdk: '>=3.10.0 <4.0.0'
+
+workspace:
+  - apps/{{project_name}}
+  - packages/app_bootstrap
+  - packages/core
+  - packages/features
+
+dev_dependencies:
+  melos: ^8.2.2
+
+melos:
+  sdkPath: auto
+  scripts:
+    analyze:
+      description: Analyze every workspace package and app.
+      run: dart run melos exec -c 1 --fail-fast -- "flutter analyze ."
+    test:
+      description: Run tests in every workspace package and app.
+      run: dart run melos exec -c 1 --fail-fast -- "flutter test"
+    check:
+      description: Run analysis and tests across the workspace.
+      run: dart run melos run analyze && dart run melos run test
