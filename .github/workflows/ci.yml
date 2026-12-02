@@ -13,7 +13,7 @@ jobs:
   generated-projects:
     runs-on: ubuntu-latest
     env:
-      MASON_CLI_VERSION: '0.1.3'
+      MASON_CLI_VERSION: '0.1.4'
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
