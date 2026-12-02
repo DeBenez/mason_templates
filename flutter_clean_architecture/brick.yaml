@@ -1,0 +1,24 @@
+name: flutter_clean_architecture
+description: A standalone Flutter app with feature-first Clean Architecture.
+repository: https://github.com/DeBenez/mason_templates
+version: 1.0.0
+
+environment:
+  mason: ">=0.1.0-dev.58 <1.0.0"
+
+vars:
+  project_name:
+    type: string
+    description: Lowercase Dart package name using underscores.
+    default: my_app
+    prompt: What is the Dart package name?
+  project_description:
+    type: string
+    description: Short description of the generated application.
+    default: A Flutter application.
+    prompt: What does this application do?
+  organization:
+    type: string
+    description: Reverse-DNS identifier used when creating platform projects.
+    default: com.example
+    prompt: What is the application organization identifier?

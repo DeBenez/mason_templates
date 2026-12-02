@@ -1,4 +1,5 @@
 analyzer:
   exclude:
-    - flutter_initial_setup/__brick__/**
-    - flutter_lints_rules/__brick__/**
+    - flutter_clean_architecture/__brick__/**
+    - flutter_clean_architecture_melos/__brick__/**
+    - example/**
