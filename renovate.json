@@ -19,20 +19,12 @@
   "customManagers": [
     {
       "customType": "regex",
-      "managerFilePatterns": ["**/__brick__/pubspec.yaml"],
-      "matchStrings": [
-        "(?<depName>[A-Za-z0-9_]+):\\s+\\^(?<currentValue>[0-9]+\\.[0-9]+\\.[0-9]+)"
-      ],
-      "datasourceTemplate": "pub"
-    },
-    {
-      "customType": "regex",
       "managerFilePatterns": ["**/.github/workflows/ci.yml"],
       "matchStrings": [
         "MASON_CLI_VERSION:\\s*'(?<currentValue>[0-9]+\\.[0-9]+\\.[0-9]+)'"
       ],
       "depNameTemplate": "mason_cli",
-      "datasourceTemplate": "pub"
+      "datasourceTemplate": "dart"
     }
   ]
 }
