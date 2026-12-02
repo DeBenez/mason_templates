@@ -3,14 +3,14 @@ import 'package:features/features/tasks/domain/entities/task.dart';
 import 'package:features/features/tasks/domain/repositories/task_repository.dart';
 import 'package:features/features/tasks/domain/use_cases/get_tasks.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:fpdart/fpdart.dart';
+import 'package:fpdart/fpdart.dart' show Either, Right;
 
 void main() {
   test('returns tasks from the repository', () async {
     const tasks = [Task(id: 1, title: 'Sample', isComplete: false)];
-    final useCase = GetTasks(_FakeTaskRepository(Right(tasks)));
+    final useCase = const GetTasks(_FakeTaskRepository(Right(tasks)));
 
-    expect(await useCase(), Right<AppFailure, List<Task>>(tasks));
+    expect(await useCase(), const Right<AppFailure, List<Task>>(tasks));
   });
 }
 

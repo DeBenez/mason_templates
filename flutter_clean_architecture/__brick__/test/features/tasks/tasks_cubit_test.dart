@@ -1,6 +1,6 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:fpdart/fpdart.dart';
+import 'package:fpdart/fpdart.dart' show Either, Left, Right;
 import 'package:{{project_name}}/core/errors/app_failure.dart';
 import 'package:{{project_name}}/features/tasks/domain/entities/task.dart';
 import 'package:{{project_name}}/features/tasks/domain/repositories/task_repository.dart';
@@ -13,7 +13,7 @@ void main() {
 
   blocTest<TasksCubit, TasksState>(
     'emits loading and loaded states when loading succeeds',
-    build: () => TasksCubit(GetTasks(_FakeTaskRepository(const Right(tasks)))),
+    build: () => TasksCubit(const GetTasks(_FakeTaskRepository(Right(tasks)))),
     act: (cubit) => cubit.loadTasks(),
     expect: () => [const TasksLoading(), const TasksLoaded(tasks)],
   );
@@ -21,7 +21,7 @@ void main() {
   blocTest<TasksCubit, TasksState>(
     'emits loading and error states when loading fails',
     build: () => TasksCubit(
-      GetTasks(_FakeTaskRepository(const Left(AppFailure('Unavailable.')))),
+      const GetTasks(_FakeTaskRepository(Left(AppFailure('Unavailable.')))),
     ),
     act: (cubit) => cubit.loadTasks(),
     expect: () => [const TasksLoading(), const TasksError('Unavailable.')],

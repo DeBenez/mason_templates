@@ -1,4 +1,4 @@
-import 'package:fpdart/fpdart.dart';
+import 'package:fpdart/fpdart.dart' show Left, Right;
 import 'package:{{project_name}}/core/errors/app_failure.dart';
 import 'package:{{project_name}}/core/errors/app_result.dart';
 import 'package:{{project_name}}/features/tasks/data/data_sources/task_local_data_source.dart';

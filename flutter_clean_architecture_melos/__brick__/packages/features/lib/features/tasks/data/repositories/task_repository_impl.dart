@@ -3,7 +3,7 @@ import 'package:core/errors/app_result.dart';
 import 'package:features/features/tasks/data/data_sources/task_local_data_source.dart';
 import 'package:features/features/tasks/domain/entities/task.dart';
 import 'package:features/features/tasks/domain/repositories/task_repository.dart';
-import 'package:fpdart/fpdart.dart';
+import 'package:fpdart/fpdart.dart' show Left, Right;
 
 class TaskRepositoryImpl implements TaskRepository {
   const TaskRepositoryImpl(this._dataSource);
