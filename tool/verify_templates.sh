@@ -37,8 +37,8 @@ python3 tool/validate_generated.py "$standalone_dir" "$melos_dir"
 
 (
   cd "$melos_dir"
-  dart format --output=none --set-exit-if-changed .
   flutter pub get
   dart run melos bootstrap
+  dart format --output=none --set-exit-if-changed .
   dart run melos run check
 )
