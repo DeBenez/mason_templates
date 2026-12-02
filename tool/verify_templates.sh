@@ -30,7 +30,14 @@ python3 tool/validate_generated.py "$standalone_dir" "$melos_dir"
 (
   cd "$standalone_dir"
   flutter pub get
-  dart format --output=none --set-exit-if-changed lib test
+  if ! dart format --output=none --set-exit-if-changed lib test; then
+    echo "Formatted output for the standalone files that failed the format check:"
+    dart format --output=show \
+      lib/app/di/injection.dart \
+      lib/features/tasks/presentation/screens/tasks_screen.dart \
+      test/features/tasks/tasks_cubit_test.dart
+    exit 1
+  fi
   flutter analyze
   flutter test
 )
