@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:{{project_name}}/app/app_router.dart';
 
 class StarterApp extends StatelessWidget {

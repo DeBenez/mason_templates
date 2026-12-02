@@ -7,11 +7,11 @@ This repository provides two Flutter application starters with the same feature 
 | `flutter_clean_architecture` | A single Flutter app with feature-first Clean Architecture. |
 | `flutter_clean_architecture_melos` | A Melos workspace with separate app, bootstrap, core, and feature packages. |
 
-Both starters include Cubit, GetIt, `fpdart` `Either` results, Dio, GoRouter, a fixed lint profile, agent instructions, and a small in-memory tasks feature. The sample starts without a backend. A Dio client reads its base URL from `API_BASE_URL` when you add API-backed features.
+Both starters include Cubit, GetIt, `fpdart` `Either` results, Dio, GoRouter, Material UI, a fixed lint profile, agent instructions, and a small in-memory tasks feature. The sample starts without a backend. A Dio client reads its base URL from `API_BASE_URL` when you add API-backed features.
 
 ## Requirements
 
-- Flutter stable with Dart 3.10 or newer.
+- Flutter 3.47 or newer with Dart 3.13 or newer.
 - Mason CLI 0.1.3 or newer.
 
 ## Generate a standalone app

@@ -57,6 +57,7 @@ for package in (
     "fpdart",
     "get_it",
     "go_router",
+    "material_ui",
 ):
     if len(versions[package]) > 1:
         raise SystemExit(f"Inconsistent {package} constraints: {sorted(versions[package])}")
