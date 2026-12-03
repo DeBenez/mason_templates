@@ -1,6 +1,6 @@
-import 'package:flutter_test/flutter_test.dart';
 import 'package:{{project_name}}/app/app.dart';
 import 'package:{{project_name}}/app/di/injection.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   testWidgets('renders the starter tasks screen', (tester) async {

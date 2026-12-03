@@ -9,6 +9,8 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 STANDALONE = ROOT / "flutter_clean_architecture" / "__brick__"
 MELOS = ROOT / "flutter_clean_architecture_melos" / "__brick__"
+EXPECTED_DART_CONSTRAINT = ">=3.14.0 <4.0.0"
+EXPECTED_FLUTTER_CONSTRAINT = ">=3.50.1"
 
 
 def require_equal_files(paths: list[Path], label: str) -> None:
@@ -38,15 +40,36 @@ analysis_options = [
 require_equal_files(analysis_options, "lint profile")
 
 versions: dict[str, set[str]] = defaultdict(set)
+dart_constraints: set[str] = set()
+flutter_constraints: set[str] = set()
 dependency_line = re.compile(r"^\s{2}([A-Za-z0-9_]+):\s+\^([0-9]+\.[0-9]+\.[0-9]+)\s*$")
 for pubspec in [
     *STANDALONE.rglob("pubspec.yaml"),
     *MELOS.rglob("pubspec.yaml"),
 ]:
-    for line in pubspec.read_text(encoding="utf-8").splitlines():
+    lines = pubspec.read_text(encoding="utf-8").splitlines()
+    in_environment = False
+    for line in lines:
+        if line == "environment:":
+            in_environment = True
+            continue
+        if in_environment and line and not line.startswith(" "):
+            in_environment = False
+        if in_environment:
+            if line.startswith("  sdk:"):
+                dart_constraints.add(line.split(":", 1)[1].strip().strip("'\""))
+            elif line.startswith("  flutter:"):
+                flutter_constraints.add(line.split(":", 1)[1].strip().strip("'\""))
         match = dependency_line.match(line)
         if match:
             versions[match.group(1)].add(match.group(2))
+
+if dart_constraints != {EXPECTED_DART_CONSTRAINT}:
+    raise SystemExit(f"Inconsistent Dart SDK constraints: {sorted(dart_constraints)}")
+if flutter_constraints != {EXPECTED_FLUTTER_CONSTRAINT}:
+    raise SystemExit(
+        f"Inconsistent Flutter SDK constraints: {sorted(flutter_constraints)}"
+    )
 
 for package in (
     "bloc_test",

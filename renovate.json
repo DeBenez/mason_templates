@@ -3,7 +3,6 @@
   "extends": ["config:recommended"],
   "timezone": "Europe/Rome",
   "schedule": ["before 6am on monday"],
-  "ignorePaths": ["example/**"],
   "automerge": false,
   "dependencyDashboard": {
     "enabled": true
@@ -27,6 +26,15 @@
       ],
       "depNameTemplate": "mason_cli",
       "datasourceTemplate": "dart"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["**/.github/workflows/ci.yml"],
+      "matchStrings": [
+        "FLUTTER_VERSION:\\s*'(?<currentValue>[0-9]+\\.[0-9]+\\.[0-9]+)'"
+      ],
+      "depNameTemplate": "flutter",
+      "datasourceTemplate": "flutter-version"
     }
   ]
 }
