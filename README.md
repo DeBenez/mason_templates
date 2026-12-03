@@ -14,15 +14,21 @@ Both starters include Cubit, GetIt, `fpdart` `Either` results, Dio, GoRouter, Ma
 - Flutter 3.50.1 or newer with Dart 3.14.0 or newer.
 - Mason CLI 0.1.4 or newer.
 
+Save this as `mason_config.json` in the repository root and use it with either brick:
+
+```json
+{
+  "project_name": "my_app",
+  "project_description": "A Flutter application",
+  "organization": "com.example"
+}
+```
+
 ## Generate a standalone app
 
 ```sh
 mason get
-mason make flutter_clean_architecture \
-  --project_name my_app \
-  --project_description "A Flutter application" \
-  --organization com.example \
-  --output-dir ./my_app
+mason make flutter_clean_architecture --config-path mason_config.json --output-dir ./my_app
 cd my_app
 flutter create --no-pub --platforms android,ios,web --org com.example --project-name my_app .
 flutter pub get
@@ -33,11 +39,7 @@ flutter run
 
 ```sh
 mason get
-mason make flutter_clean_architecture_melos \
-  --project_name my_app \
-  --project_description "A Flutter application" \
-  --organization com.example \
-  --output-dir ./my_app
+mason make flutter_clean_architecture_melos --config-path mason_config.json --output-dir ./my_app
 cd my_app
 flutter create --no-pub --platforms android,ios,web --org com.example --project-name my_app apps/my_app
 flutter pub get
@@ -60,3 +62,7 @@ The old `initial_setup` and `lints_rules` brick names have been removed. Use `fl
 ## Repository checks and dependency updates
 
 Pull requests validate both bricks and the checked-in example through generation, dependency resolution, formatting, analysis, and tests. CI checks the minimum Flutter version and a Renovate-managed Flutter pin. Renovate opens weekly dependency, Flutter SDK, and GitHub Actions update PRs; updates are not merged automatically.
+
+## Releases
+
+Release the bricks together. Update both `brick.yaml` versions and add matching sections to both brick changelogs in the same pull request. Use SemVer: major for breaking generated-project or minimum-SDK changes, minor for additive template changes, and patch for fixes or documentation. After the pull request is merged, push a matching `vMAJOR.MINOR.PATCH` tag. GitHub validates the versions and changelog sections, then creates a release with notes from both bricks.
