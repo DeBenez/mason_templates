@@ -1,16 +1,35 @@
 # example
 
-A new Flutter project.
+Mason Clean Architecture example
 
-## Getting Started
+## Getting started
 
-This project is a starting point for a Flutter application.
+Create the platform projects once, then fetch packages and run the app:
 
-A few resources to get you started if this is your first Flutter project:
+```sh
+flutter create --no-pub --platforms android,ios,web --org com.example --project-name example .
+flutter pub get
+flutter run
+```
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+The sample tasks feature uses in-memory data and works without a backend. When adding API-backed features, provide the base URL with `--dart-define=API_BASE_URL=https://api.example.com`.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Structure
+
+- `lib/features/tasks/domain`: task entity, repository contract, and use case.
+- `lib/features/tasks/data`: local data source and repository implementation.
+- `lib/features/tasks/presentation`: Cubit, state, and screen.
+- `lib/core`: shared result types, failures, and Dio configuration.
+- `lib/app`: application routes and GetIt composition root.
+
+Expected failures use `Either<AppFailure, T>`. Domain code does not depend on Flutter, Dio, or GetIt. Add dependencies through constructors and register them in `lib/app/di/`.
+
+## Checks
+
+```sh
+dart format --set-exit-if-changed .
+flutter analyze
+flutter test
+```
+
+Agent guidance is in `AGENTS.md`, Copilot instructions are in `.github/copilot-instructions.md`, and focused workflows are in `skills/`.

@@ -1,6 +1,6 @@
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:{{project_name}}/features/tasks/domain/use_cases/get_tasks.dart';
 import 'package:{{project_name}}/features/tasks/presentation/cubit/tasks_state.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class TasksCubit extends Cubit<TasksState> {
   TasksCubit(this._getTasks) : super(const TasksInitial());

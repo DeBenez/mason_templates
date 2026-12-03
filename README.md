@@ -1,6 +1,6 @@
 # Flutter Clean Architecture Mason Bricks
 
-This repository provides two Flutter application starters with the same feature architecture and developer guidance:
+This repository provides two Flutter application starters and a generated standalone example with the same feature architecture and developer guidance:
 
 | Brick | Generated layout |
 | --- | --- |
@@ -11,8 +11,8 @@ Both starters include Cubit, GetIt, `fpdart` `Either` results, Dio, GoRouter, Ma
 
 ## Requirements
 
-- Flutter 3.47 or newer with Dart 3.13 or newer.
-- Mason CLI 0.1.3 or newer.
+- Flutter 3.50.1 or newer with Dart 3.14.0 or newer.
+- Mason CLI 0.1.4 or newer.
 
 ## Generate a standalone app
 
@@ -59,4 +59,4 @@ The old `initial_setup` and `lints_rules` brick names have been removed. Use `fl
 
 ## Repository checks and dependency updates
 
-Pull requests run both bricks through generation, dependency resolution, formatting, analysis, and tests. Enable the Renovate GitHub App on this repository to receive weekly dependency and GitHub Actions update PRs. Major updates arrive separately; updates are not merged automatically.
+Pull requests validate both bricks and the checked-in example through generation, dependency resolution, formatting, analysis, and tests. CI checks the minimum Flutter version and a Renovate-managed Flutter pin. Renovate opens weekly dependency, Flutter SDK, and GitHub Actions update PRs; updates are not merged automatically.

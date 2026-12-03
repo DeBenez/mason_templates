@@ -1,7 +1,7 @@
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:{{project_name}}/features/tasks/presentation/cubit/tasks_cubit.dart';
 import 'package:{{project_name}}/features/tasks/presentation/cubit/tasks_state.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 
 class TasksScreen extends StatelessWidget {
   const TasksScreen({super.key});

@@ -1,12 +1,12 @@
 import 'package:bloc_test/bloc_test.dart';
-import 'package:flutter_test/flutter_test.dart';
-import 'package:fpdart/fpdart.dart' show Either, Left, Right;
 import 'package:{{project_name}}/core/errors/app_failure.dart';
 import 'package:{{project_name}}/features/tasks/domain/entities/task.dart';
 import 'package:{{project_name}}/features/tasks/domain/repositories/task_repository.dart';
 import 'package:{{project_name}}/features/tasks/domain/use_cases/get_tasks.dart';
 import 'package:{{project_name}}/features/tasks/presentation/cubit/tasks_cubit.dart';
 import 'package:{{project_name}}/features/tasks/presentation/cubit/tasks_state.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:fpdart/fpdart.dart' show Either, Left, Right;
 
 void main() {
   const tasks = [Task(id: 1, title: 'Sample', isComplete: false)];
