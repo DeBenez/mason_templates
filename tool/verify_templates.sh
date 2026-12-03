@@ -7,6 +7,7 @@ trap 'rm -rf "$generated_root"' EXIT
 
 cd "$repo_root"
 python3 -m json.tool renovate.json >/dev/null
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tool -p 'test_*.py'
 python3 tool/check_template_consistency.py
 mason get
 

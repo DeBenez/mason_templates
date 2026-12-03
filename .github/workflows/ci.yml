@@ -36,3 +36,6 @@ jobs:
       - name: Validate against the current Flutter pin
         if: ${{ env.FLUTTER_VERSION != env.FLUTTER_MIN_VERSION }}
         run: bash tool/verify_templates.sh
+      - name: Build the example Android app
+        working-directory: example
+        run: flutter build apk --debug

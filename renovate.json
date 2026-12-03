@@ -7,6 +7,7 @@
   "dependencyDashboard": {
     "enabled": true
   },
+  "ignoreDeps": ["dev.flutter.flutter-plugin-loader"],
   "packageRules": [
     {
       "matchUpdateTypes": ["patch", "minor"],
